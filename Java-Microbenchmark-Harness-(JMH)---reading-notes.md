@@ -38,7 +38,7 @@ State variables are declared in special state classes, and an instance of that s
 - **Benchmark** 	All threads running the benchmark share the same state object.
 
 ```
-1.The class must be declared public
+1. The class must be declared public
 2. If the class is a nested class, it must be declared static (e.g. public static class ...)
 3. The class must have a public no-arg constructor (no parameters to the constructor).
 ```
