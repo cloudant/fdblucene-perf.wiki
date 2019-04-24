@@ -38,9 +38,9 @@ State variables are declared in special state classes, and an instance of that s
 - **Benchmark** 	All threads running the benchmark share the same state object.
 
 ```
-- The class must be declared public
-- If the class is a nested class, it must be declared static (e.g. public static class ...)
-- The class must have a public no-arg constructor (no parameters to the constructor).
+1.The class must be declared public
+2. If the class is a nested class, it must be declared static (e.g. public static class ...)
+3. The class must have a public no-arg constructor (no parameters to the constructor).
 ```
 
 
@@ -54,7 +54,7 @@ State variables are declared in special state classes, and an instance of that s
 
 Populate with appropriate values from the @Param annotation by the JMH to the benchmark method. Input with String array and convert before execution of @setup method. 
 
-The members of multiple @Param annotations are product relationships. For example, if there are two fields annotated with @Param, the first one has 5 values, the second field has 2 values, then each test method will run 5*. 2=10 times
+The members of multiple @Param annotations are product relationships. For example, if there are two fields annotated with @Param, the first one has 5 values, the second field has 2 values, then each test method will run 5*2=10 times
 　　　　
 
 ## Writing Good Benchmarks
@@ -69,7 +69,7 @@ Avoiding Dead Code Elimination
 * Pass the calculated value into a "black hole" provided by JMH.
 
 ```
-    @Benchmark
+   @Benchmark
    public void testMethod(Blackhole blackhole) {
         int a = 1;
         int b = 2;
@@ -118,7 +118,7 @@ You can choose two models for primitive arrays:
 -  Column store - a column store uses one array per column (field)
 
 
-References:
+## References:
 
 - [1] http://openjdk.java.net/projects/code-tools/jmh/
 - [2] http://hg.openjdk.java.net/code-tools/jmh/file/tip/jmh-samples/src/main/java/org/openjdk/jmh/samples/
