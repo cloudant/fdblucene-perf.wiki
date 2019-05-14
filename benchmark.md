@@ -54,6 +54,7 @@ SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3   359
 3) the indexing benchmark using batch mode (multiple parallel indexes being written and then merged at the end). 
 
 TBD
+
 4) the indexing and search benchmarks run with `Mode.SampleTime` in milliseconds.
 ```
 
