@@ -73,3 +73,5 @@ IndexingBenchmark.NIOFSIndexingBenchmark.indexing:indexing?p0.999       false  s
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:indexing?p0.9999      false  sample             0.001            s/op
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:indexing?p1.00        false  sample             0.244            s/op
 ```
+
+5) page size changes (for searching and indexing).
