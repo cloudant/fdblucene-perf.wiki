@@ -1,5 +1,9 @@
 To summarise the benchmarks we wanted from the call: 
 
+- test cluster: test-fdb-us-south-001
+- code: https://github.com/cloudant/fdblucene-perf/compare/add-search-by-using-enwiki?expand=1
+- sample data: /srv/rnewson/enwiki-20190201-pages-articles-multistream.xml
+
 1) indexing and searching using documents and queries from EnWiki 
 
 ```
@@ -48,6 +52,7 @@ SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3   359
 ```
 
 3) the indexing benchmark using batch mode (multiple parallel indexes being written and then merged at the end). 
+
 TBD
 4) the indexing and search benchmarks run with `Mode.SampleTime` in milliseconds.
 ```
