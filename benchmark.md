@@ -13,9 +13,9 @@ IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       false  thrpt    
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing               true  thrpt    3      7586.677 ?     1239.510  ops/s
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        true  thrpt    3      7601.922 ?     1015.215  ops/s
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     true  thrpt    3  16157372.737 ?  2100179.554  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing                false  thrpt    3    757174.319 ?   266604.514  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum         false  thrpt    3    757912.638 ?   262555.035  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength      false  thrpt    3  52868778.958 ? 18378399.611  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing               false  thrpt    3    757174.319 ?   266604.514  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        false  thrpt    3    757912.638 ?   262555.035  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     false  thrpt    3  52868778.958 ? 18378399.611  ops/s
 ```
 
 ```
