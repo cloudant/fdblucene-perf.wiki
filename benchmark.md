@@ -29,6 +29,23 @@ SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3   268
 ```
 
 2) the search benchmark to compare `public IndexSearcher(IndexReader r)` which is sequential segment access versus `public IndexSearcher(IndexReader r, ExecutorService executor)` which is parallel segment access (and for clarity, use `Executors.newCachedThreadPool()` as the executor). 
+```
+# Run complete. Total time: 00:28:23
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+Benchmark                                                        Mode  Cnt      Score      Error  Units
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB               thrpt    3  12291.446 ? 1716.885  ops/s
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS              thrpt    3  16144.512 ?  415.262  ops/s
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup   thrpt    3   1493.428 ?  117.017  ops/s
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup  thrpt    3   1191.379 ?   45.050  ops/s
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort      thrpt    3   3866.000 ?  298.392  ops/s
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3   3592.445 ?  303.116  ops/s
+```
 
 3) the indexing benchmark using batch mode (multiple parallel indexes being written and then merged at the end). 
 
