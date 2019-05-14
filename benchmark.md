@@ -2,6 +2,16 @@ To summarise the benchmarks we wanted from the call:
 
 1) indexing and searching using documents and queries from EnWiki 
 
+```
+Benchmark                                                        Mode  Cnt      Score     Error  Units
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB               thrpt    3  10626.419 ? 853.438  ops/s
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS              thrpt    3  19985.663 ? 423.869  ops/s
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup   thrpt    3   1451.925 ?  94.405  ops/s
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup  thrpt    3   1267.278 ?  38.461  ops/s
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort      thrpt    3   3171.941 ?  32.098  ops/s
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3   2681.572 ? 197.088  ops/s
+```
+
 2) the search benchmark to compare `public IndexSearcher(IndexReader r)` which is sequential segment access versus `public IndexSearcher(IndexReader r, ExecutorService executor)` which is parallel segment access (and for clarity, use `Executors.newCachedThreadPool()` as the executor). 
 
 3) the indexing benchmark using batch mode (multiple parallel indexes being written and then merged at the end). 
