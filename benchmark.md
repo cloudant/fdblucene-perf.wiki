@@ -4,15 +4,15 @@ To summarise the benchmarks we wanted from the call:
 
 ```
 Benchmark                                                  (bigDocs)   Mode  Cnt         Score          Error  Units
-IndexingBenchmark.FDBIndexingBenchmark.indexing                 true  thrpt    3      2607.064 ?     1460.962  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          true  thrpt    3      2686.327 ?      529.707  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       true  thrpt    3   5707318.133 ?  1178704.597  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing                 true   thrpt    3      2607.064 ?     1460.962  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          true   thrpt    3      2686.327 ?      529.707  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       true   thrpt    3   5707318.133 ?  1178704.597  ops/s
 IndexingBenchmark.FDBIndexingBenchmark.indexing                 false  thrpt    3    244002.487 ?    88839.433  ops/s
 IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          false  thrpt    3    246176.659 ?   100329.031  ops/s
 IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       false  thrpt    3  17050077.472 ?  7032977.312  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing               true  thrpt    3      7586.677 ?     1239.510  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        true  thrpt    3      7601.922 ?     1015.215  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     true  thrpt    3  16157372.737 ?  2100179.554  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing               true   thrpt    3      7586.677 ?     1239.510  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        true   thrpt    3      7601.922 ?     1015.215  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     true   thrpt    3  16157372.737 ?  2100179.554  ops/s
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing               false  thrpt    3    757174.319 ?   266604.514  ops/s
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        false  thrpt    3    757912.638 ?   262555.035  ops/s
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     false  thrpt    3  52868778.958 ? 18378399.611  ops/s
