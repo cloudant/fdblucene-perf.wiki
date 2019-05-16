@@ -10,7 +10,27 @@ To summarise the benchmarks we wanted from the call:
 Benchmark                           Mode  Cnt     Score      Error  Units
 EnWikiIndexingBenchmark.indexFDB   thrpt    3   271.998 ?  324.467  ops/s
 EnWikiIndexingBenchmark.indexNIOS  thrpt    3  1516.231 ? 2169.895  ops/s
+
 ```
+
+6) Index with DEFAULT_LINE_DOCS_FILE = "europarl.lines.txt.gz"
+
+```
+Benchmark                                                  (bigDocs)   Mode  Cnt         Score          Error  Units
+IndexingBenchmark.FDBIndexingBenchmark.indexing                 true   thrpt    3      2607.064 ?     1460.962  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          true   thrpt    3      2686.327 ?      529.707  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       true   thrpt    3   5707318.133 ?  1178704.597  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing                 false  thrpt    3    244002.487 ?    88839.433  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          false  thrpt    3    246176.659 ?   100329.031  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       false  thrpt    3  17050077.472 ?  7032977.312  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing               true   thrpt    3      7586.677 ?     1239.510  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        true   thrpt    3      7601.922 ?     1015.215  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     true   thrpt    3  16157372.737 ?  2100179.554  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing               false  thrpt    3    757174.319 ?   266604.514  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        false  thrpt    3    757912.638 ?   262555.035  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     false  thrpt    3  52868778.958 ? 18378399.611  ops/s
+```
+
 
 ```
 Benchmark                                                        Mode  Cnt      Score     Error  Units
@@ -41,6 +61,15 @@ SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort      thrpt    3   386
 SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3   3592.445 ?  303.116  ops/s
 ```
 
+```
+Benchmark                                                        Mode  Cnt     Score     Error  Units
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB               thrpt    3  5868.085 ? 568.627  ops/s
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS              thrpt    3  7104.216 ? 892.286  ops/s
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup   thrpt    3  1461.581 ? 110.129  ops/s
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup  thrpt    3  1246.521 ? 145.460  ops/s
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort      thrpt    3  3749.377 ? 157.771  ops/s
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3  3571.791 ? 416.813  ops/s
+```
 3) the indexing benchmark using batch mode (multiple parallel indexes being written and then merged at the end). 
 
 TBD
@@ -91,20 +120,3 @@ IndexingBenchmark.NIOFSIndexingBenchmark.indexing:indexing?p1.00        false  s
 
 TBD
 
-6) Index with DEFAULT_LINE_DOCS_FILE = "europarl.lines.txt.gz"
-
-```
-Benchmark                                                  (bigDocs)   Mode  Cnt         Score          Error  Units
-IndexingBenchmark.FDBIndexingBenchmark.indexing                 true   thrpt    3      2607.064 ?     1460.962  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          true   thrpt    3      2686.327 ?      529.707  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       true   thrpt    3   5707318.133 ?  1178704.597  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing                 false  thrpt    3    244002.487 ?    88839.433  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          false  thrpt    3    246176.659 ?   100329.031  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       false  thrpt    3  17050077.472 ?  7032977.312  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing               true   thrpt    3      7586.677 ?     1239.510  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        true   thrpt    3      7601.922 ?     1015.215  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     true   thrpt    3  16157372.737 ?  2100179.554  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing               false  thrpt    3    757174.319 ?   266604.514  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        false  thrpt    3    757912.638 ?   262555.035  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     false  thrpt    3  52868778.958 ? 18378399.611  ops/s
-```
