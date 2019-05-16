@@ -1,11 +1,12 @@
 To summarise the benchmarks we wanted from the call: 
 
 - test cluster: test-fdb-us-south-001
-- code: https://github.com/cloudant/fdblucene-perf/compare/add-search-by-using-enwiki?expand=1
+- code: https://github.com/cloudant/fdblucene-perf/compare/put-together-using-enwiki?expand=1
 - sample data: /srv/rnewson/enwiki-20190201-pages-articles-multistream.xml
 
-1) indexing and searching using documents and queries from EnWiki 
- java -jar target/benchmarks.jar -t 2 -jvmArgs  '-Djmh.ignoreLock=true -Ddir=/tmp -Xms2G -Xmx2G' EnWikiIndexingBenchmark
+
+1) indexing using documents from EnWiki 
+`java -jar target/benchmarks.jar -t 2 -jvmArgs  '-Djmh.ignoreLock=true -Ddir=/tmp -Xms2G -Xmx2G' EnWikiIndexingBenchmark`
 ```
 Benchmark                           Mode  Cnt     Score      Error  Units
 EnWikiIndexingBenchmark.indexFDB   thrpt    3   271.998 ?  324.467  ops/s
@@ -13,7 +14,7 @@ EnWikiIndexingBenchmark.indexNIOS  thrpt    3  1516.231 ? 2169.895  ops/s
 
 ```
 
-6) Index with DEFAULT_LINE_DOCS_FILE = "europarl.lines.txt.gz"
+2) indexing using documents from EnWiki  DEFAULT_LINE_DOCS_FILE = "europarl.lines.txt.gz"
 
 ```
 Benchmark                                                  (bigDocs)   Mode  Cnt         Score          Error  Units
@@ -30,7 +31,7 @@ IndexingBenchmark.NIOFSIndexingBenchmark.indexing               false  thrpt    
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        false  thrpt    3    757912.638 ?   262555.035  ops/s
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     false  thrpt    3  52868778.958 ? 18378399.611  ops/s
 ```
-
+3) searching using documents from EnWiki `public IndexSearcher(IndexReader r)`
 
 ```
 Benchmark                                                        Mode  Cnt      Score     Error  Units
@@ -42,7 +43,9 @@ SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort      thrpt    3   317
 SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3   2681.572 ? 197.088  ops/s
 ```
 
-2) the search benchmark to compare `public IndexSearcher(IndexReader r)` which is sequential segment access versus `public IndexSearcher(IndexReader r, ExecutorService executor)` which is parallel segment access (and for clarity, use `Executors.newCachedThreadPool()` as the executor). 
+4) searching using documents from EnWiki `public IndexSearcher(IndexReader r, ExecutorService executor)`
+
+the search benchmark to compare `public IndexSearcher(IndexReader r)` which is sequential segment access versus `public IndexSearcher(IndexReader r, ExecutorService executor)` which is parallel segment access (and for clarity, use `Executors.newCachedThreadPool()` as the executor). 
 ```
 # Run complete. Total time: 00:28:23
 
@@ -52,16 +55,6 @@ experiments, perform baseline and negative tests that provide experimental contr
 the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
 Do not assume the numbers tell you what you want them to tell.
 
-Benchmark                                                        Mode  Cnt      Score      Error  Units
-BasicSearchBenchmark.FDBSearchBenchmark.searchFDB               thrpt    3  12291.446 ? 1716.885  ops/s
-BasicSearchBenchmark.NioSearchBenchmark.searchNIOS              thrpt    3  16144.512 ?  415.262  ops/s
-GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup   thrpt    3   1493.428 ?  117.017  ops/s
-GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup  thrpt    3   1191.379 ?   45.050  ops/s
-SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort      thrpt    3   3866.000 ?  298.392  ops/s
-SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3   3592.445 ?  303.116  ops/s
-```
-
-```
 Benchmark                                                        Mode  Cnt     Score     Error  Units
 BasicSearchBenchmark.FDBSearchBenchmark.searchFDB               thrpt    3  5868.085 ? 568.627  ops/s
 BasicSearchBenchmark.NioSearchBenchmark.searchNIOS              thrpt    3  7104.216 ? 892.286  ops/s
@@ -70,11 +63,11 @@ GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup  thrpt    3  1246
 SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort      thrpt    3  3749.377 ? 157.771  ops/s
 SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort     thrpt    3  3571.791 ? 416.813  ops/s
 ```
-3) the indexing benchmark using batch mode (multiple parallel indexes being written and then merged at the end). 
+5) the indexing benchmark using batch mode (multiple parallel indexes being written and then merged at the end). 
 
 TBD
 
-4) the indexing and search benchmarks run with `Mode.SampleTime` in milliseconds.
+6) the indexing with `Mode.SampleTime` in milliseconds.
 ```
 
 Benchmark                                                           (bigDocs)    Mode       Cnt   Score    Error  Units
