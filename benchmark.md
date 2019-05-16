@@ -109,6 +109,64 @@ IndexingBenchmark.NIOFSIndexingBenchmark.indexing:indexing?p0.9999      false  s
 IndexingBenchmark.NIOFSIndexingBenchmark.indexing:indexing?p1.00        false  sample             0.244            s/op
 ```
 
+```
+Benchmark                                                                                   Mode      Cnt   Score    Error  Units
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB                                         sample  1042326  ? 10??            s/op
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB:searchFDB?p0.00                         sample           ? 10??            s/op
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB:searchFDB?p0.50                         sample           ? 10??            s/op
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB:searchFDB?p0.90                         sample            0.001            s/op
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB:searchFDB?p0.95                         sample            0.001            s/op
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB:searchFDB?p0.99                         sample            0.002            s/op
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB:searchFDB?p0.999                        sample            0.002            s/op
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB:searchFDB?p0.9999                       sample            0.012            s/op
+BasicSearchBenchmark.FDBSearchBenchmark.searchFDB:searchFDB?p1.00                         sample            0.028            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS                                        sample  1277962  ? 10??            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS:searchNIOS?p0.00                       sample           ? 10??            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS:searchNIOS?p0.50                       sample           ? 10??            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS:searchNIOS?p0.90                       sample            0.001            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS:searchNIOS?p0.95                       sample            0.001            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS:searchNIOS?p0.99                       sample            0.002            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS:searchNIOS?p0.999                      sample            0.002            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS:searchNIOS?p0.9999                     sample            0.014            s/op
+BasicSearchBenchmark.NioSearchBenchmark.searchNIOS:searchNIOS?p1.00                       sample            0.025            s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup                             sample   262824   0.001 ?  0.001   s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup:searchFDBByGroup?p0.00      sample           ? 10??            s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup:searchFDBByGroup?p0.50      sample            0.001            s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup:searchFDBByGroup?p0.90      sample            0.003            s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup:searchFDBByGroup?p0.95      sample            0.003            s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup:searchFDBByGroup?p0.99      sample            0.005            s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup:searchFDBByGroup?p0.999     sample            0.008            s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup:searchFDBByGroup?p0.9999    sample            0.013            s/op
+GroupSearchBenchmark.FDBGroupSearchBenchmark.searchFDBByGroup:searchFDBByGroup?p1.00      sample            0.023            s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup                            sample   209195   0.002 ?  0.001   s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup:searchNIOSByGroup?p0.00    sample           ? 10??            s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup:searchNIOSByGroup?p0.50    sample            0.002            s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup:searchNIOSByGroup?p0.90    sample            0.003            s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup:searchNIOSByGroup?p0.95    sample            0.004            s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup:searchNIOSByGroup?p0.99    sample            0.005            s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup:searchNIOSByGroup?p0.999   sample            0.009            s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup:searchNIOSByGroup?p0.9999  sample            0.017            s/op
+GroupSearchBenchmark.NioGroupSearchBenchmark.searchNIOSByGroup:searchNIOSByGroup?p1.00    sample            0.032            s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort                                sample   690983   0.001 ?  0.001   s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort:searchFDBBySort?p0.00          sample           ? 10??            s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort:searchFDBBySort?p0.50          sample           ? 10??            s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort:searchFDBBySort?p0.90          sample            0.001            s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort:searchFDBBySort?p0.95          sample            0.001            s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort:searchFDBBySort?p0.99          sample            0.002            s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort:searchFDBBySort?p0.999         sample            0.003            s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort:searchFDBBySort?p0.9999        sample            0.012            s/op
+SortSearchBenchmark.FDBSortSearchBenchmark.searchFDBBySort:searchFDBBySort?p1.00          sample            0.032            s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort                               sample   627134   0.001 ?  0.001   s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort:searchNIOSBySort?p0.00        sample           ? 10??            s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort:searchNIOSBySort?p0.50        sample           ? 10??            s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort:searchNIOSBySort?p0.90        sample            0.001            s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort:searchNIOSBySort?p0.95        sample            0.001            s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort:searchNIOSBySort?p0.99        sample            0.002            s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort:searchNIOSBySort?p0.999       sample            0.002            s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort:searchNIOSBySort?p0.9999      sample            0.014            s/op
+SortSearchBenchmark.NioSortSearchBenchmark.searchNIOSBySort:searchNIOSBySort?p1.00        sample            0.030            s/op
+```
+
 5) page size changes (for searching and indexing).
 
 TBD
