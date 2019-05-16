@@ -5,6 +5,11 @@ To summarise the benchmarks we wanted from the call:
 - sample data: /srv/rnewson/enwiki-20190201-pages-articles-multistream.xml
 
 1) indexing and searching using documents and queries from EnWiki 
+```
+Benchmark                           Mode  Cnt     Score      Error  Units
+EnWikiIndexingBenchmark.indexFDB   thrpt    3   271.998 ?  324.467  ops/s
+EnWikiIndexingBenchmark.indexNIOS  thrpt    3  1516.231 ? 2169.895  ops/s
+```
 
 ```
 Benchmark                                                  (bigDocs)   Mode  Cnt         Score          Error  Units
