@@ -5,26 +5,11 @@ To summarise the benchmarks we wanted from the call:
 - sample data: /srv/rnewson/enwiki-20190201-pages-articles-multistream.xml
 
 1) indexing and searching using documents and queries from EnWiki 
+ java -jar target/benchmarks.jar -t 2 -jvmArgs  '-Djmh.ignoreLock=true -Ddir=/tmp -Xms2G -Xmx2G' EnWikiIndexingBenchmark
 ```
 Benchmark                           Mode  Cnt     Score      Error  Units
 EnWikiIndexingBenchmark.indexFDB   thrpt    3   271.998 ?  324.467  ops/s
 EnWikiIndexingBenchmark.indexNIOS  thrpt    3  1516.231 ? 2169.895  ops/s
-```
-
-```
-Benchmark                                                  (bigDocs)   Mode  Cnt         Score          Error  Units
-IndexingBenchmark.FDBIndexingBenchmark.indexing                 true   thrpt    3      2607.064 ?     1460.962  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          true   thrpt    3      2686.327 ?      529.707  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       true   thrpt    3   5707318.133 ?  1178704.597  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing                 false  thrpt    3    244002.487 ?    88839.433  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          false  thrpt    3    246176.659 ?   100329.031  ops/s
-IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       false  thrpt    3  17050077.472 ?  7032977.312  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing               true   thrpt    3      7586.677 ?     1239.510  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        true   thrpt    3      7601.922 ?     1015.215  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     true   thrpt    3  16157372.737 ?  2100179.554  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing               false  thrpt    3    757174.319 ?   266604.514  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        false  thrpt    3    757912.638 ?   262555.035  ops/s
-IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     false  thrpt    3  52868778.958 ? 18378399.611  ops/s
 ```
 
 ```
@@ -105,3 +90,21 @@ IndexingBenchmark.NIOFSIndexingBenchmark.indexing:indexing?p1.00        false  s
 5) page size changes (for searching and indexing).
 
 TBD
+
+6) Index with DEFAULT_LINE_DOCS_FILE = "europarl.lines.txt.gz"
+
+```
+Benchmark                                                  (bigDocs)   Mode  Cnt         Score          Error  Units
+IndexingBenchmark.FDBIndexingBenchmark.indexing                 true   thrpt    3      2607.064 ?     1460.962  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          true   thrpt    3      2686.327 ?      529.707  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       true   thrpt    3   5707318.133 ?  1178704.597  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing                 false  thrpt    3    244002.487 ?    88839.433  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docNum          false  thrpt    3    246176.659 ?   100329.031  ops/s
+IndexingBenchmark.FDBIndexingBenchmark.indexing:docLength       false  thrpt    3  17050077.472 ?  7032977.312  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing               true   thrpt    3      7586.677 ?     1239.510  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        true   thrpt    3      7601.922 ?     1015.215  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     true   thrpt    3  16157372.737 ?  2100179.554  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing               false  thrpt    3    757174.319 ?   266604.514  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docNum        false  thrpt    3    757912.638 ?   262555.035  ops/s
+IndexingBenchmark.NIOFSIndexingBenchmark.indexing:docLength     false  thrpt    3  52868778.958 ? 18378399.611  ops/s
+```
